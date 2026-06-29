@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dukung kend</title>
+<script src=" https://cdn.tailwindcss.com "></script>
+<link rel="stylesheet" href=" https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css ">
+<style>
+.tombol-jumlah {
+transisi: semua kemudahan 0,25 detik;
+}
+.tombol-jumlah:arahkan kursor {
+transform: scale(1.08) translateY(-3px);
+}
+.tombol-jumlah-aktif {
+transformasi: skala(1.1);
+bayangan kotak: 0 0 0 5px rgba(249, 115, 22, 0.4);
+}
+.pop {
+animasi: pop 0.4s ease;
+}
+@keyframes pop {
+0% { transform: scale(0.7); }
+50% { transform: scale(1.15); }
+100% { transform: scale(1); }
+}
+</style>
+</head>
+<body class="bg-gradient-to-b from-orange-50 to-white min-h-screen font-sans">
+
+<div class="max-w-md mx-auto px-4 py-8">
+<!-- Profil -->
+<div class="text-center">
+<img src=" https://share.google/StyP8JDMXrnLpl0Q8 "
+kelas="w-36 h-36 mx-auto rounded-full object-cover border-4 border-white shadow-2xl"
+alt="kend">
+<h1 class="text-3xl font-bold mt-6">kend</h1>
+<p class="text-gray-600 mt-2 text-lg">kaizoku ou ni ore wa naru 😊</p>
+</div>
+
+<!-- Formulir -->
+<div class="mt-10 bg-white rounded-3xl shadow-xl p-7">
+<h2 class="text-2xl font-semibold text-center mb-6">Pilih Dukungan Nominal</h2>
+<div class="grid grid-cols-4 gap-3" id="amount-buttons">
+<button data-amount="5000" class="amount-btn py-5 rounded-2xl bg-teal-400 text-white font-bold text-xl active">5k</button>
+<button data-amount="10000" class="amount-btn py-5 rounded-2xl bg-blue-500 text-white font-bold text-xl">10k</button>
+<button data-amount="25000" class="amount-btn py-5 rounded-2xl bg-orange-500 text-white font-bold text-xl">25k</button>
+<button data-amount="100000"class="amount-btn py-5 rounded-2xl bg-purple-600 text-white font-bold text-xl">100k</button>
+</div>
+
+<div id="selected-display" class="mt-6 text-center pop">
+<p class="text-orange-600 font-bold text-4xl" id="selected-amount">Rp5.000</p>
+</div>
+
+<div class="mt-8 space-y-5">
+<input type="text" id="name" placeholder="Nama kamu"
+class="w-full px-5 py-4 rounded-2xl border border-gray-300 focus:border-orange-400 focus:outline-none text-lg">
+
+<input type="email" id="email" placeholder="Email"
+class="w-full px-5 py-4 rounded-2xl border border-gray-300 focus:border-orange-400 focus:outline-none text-lg">
+
+<textarea id="message" row="3" placeholder="Pesan untuk kend..."
+class="w-full px-5 py-4 rounded-3xl border border-gray-300 focus:border-orange-400 focus:outline-none text-lg"></textarea>
+</div>
+
+<!-- Tombol Kirim -->
+<button onclick="submitDonation()"
+class="w-full mt-8 bg-gradient-to-r from-orange-500 to-pink-500 text-white font-bold text-xl py-6 rounded-3xl shadow-lg active:scale-95 transition-transform">
+💸 Kirim Dukungan
+</button>
+</div>
+
+<p class="text-center text-gray-500 text-sm mt-8">
+Dukunganmu sangat berarti ❤️
+</p>
+</div>
+
+<script>
+misalkan selectedAmount = 5000;
+
+fungsi selectAmount(jumlah) {
+Jumlah yang dipilih = jumlah;
+
+document.querySelectorAll('.amount-btn').forEach(btn => {
+btn.classList.remove('active');
+jika (parseInt(btn.dataset.amount) === amount) {
+btn.classList.add('aktif');
+}
+});
+
+const display = document.getElementById('selected-amount');
+display.textContent = `Rp${amount.toLocaleString('id-ID')}`;
+const container = document.getElementById('selected-display');
+kontainer.classList.hapus('pop');
+void container.offsetWidth;
+kontainer.classList.add('pop');
+}
+
+document.querySelectorAll('.amount-btn').forEach(btn => {
+btn.addEventListener('klik', () => {
+selectAmount(parseInt(btn.dataset.amount));
+});
+});
+
+fungsi submitDonation() {
+const name = document.getElementById('name').value.trim();
+jika (!nama) {
+alert("Mohon isi nama kamu ya 🥺");
+kembali;
+}
+alert(`Terima kasih \( {name}!\n\nDukungan Rp \){selectedAmount.toLocaleString('id-ID')} telah dicatat.\nSemoga harimu menyenangkan! ✨`);
+}
+
+// Bawaan
+	
